@@ -16,7 +16,7 @@ The plugin does not ship a separate Rust parser. Instead it contributes lexical 
 ```bash
 dotnet tool install --global AIO.Core
 
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.2.0 --grant --trust
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.Rust@1.0.0 --grant --trust
 ```
 

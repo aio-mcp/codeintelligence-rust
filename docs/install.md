@@ -22,7 +22,7 @@ Update an existing installation with `dotnet tool update --global AIO.Core`.
 ## 2. Install the plugins globally
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.2.0 --grant --trust
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.Rust@1.0.0 --grant --trust
 ```
 
@@ -33,7 +33,7 @@ aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.Rust@1.0.0 --grant --trust
 | `aio.code-intelligence` | `AioMcp.Plugins.CodeIntelligence` | Tokenisation, declarative grammar engine, symbol search/read/context and precision edit capabilities. |
 | `aio.code-intelligence.rust` | `AioMcp.Plugins.CodeIntelligence.Rust` | Rust syntax, grammar, `.rs` file handling, Cargo project inspection, `cargo check` diagnostics and 22 Rust engineering skills. |
 
-`--grant` grants the plugins their declared permissions. Code Intelligence receives `FileSystemRead` and `FileSystemWrite`; the Rust plugin declares `FileSystemRead` and `ProcessExecution` so it can read Cargo metadata and run `cargo check`. `--trust` marks the plugins and their skills as trusted. The Rust plugin requires the `aio.code-intelligence` plugin `1.1.0` or later.
+`--grant` grants the plugins their declared permissions. Code Intelligence receives `FileSystemRead` and `FileSystemWrite`; the Rust plugin declares `FileSystemRead` and `ProcessExecution` so it can read Cargo metadata and run `cargo check`. `--trust` marks the plugins and their skills as trusted. The Rust plugin requires the `aio.code-intelligence` plugin `1.2.0` or later.
 
 To install the latest published versions:
 
@@ -82,7 +82,7 @@ Check installed plugin status with `get_platform_status` or inspect diagnostics 
 |---|---|
 | .NET SDK / runtime | .NET 10 |
 | AIO MCP CLI | `aio-mcp` (`AIO.Core`) with NuGet plugin source support |
-| AIO Code Intelligence plugin | `aio.code-intelligence` `1.1.0` or later |
+| AIO Code Intelligence plugin | `aio.code-intelligence` `1.2.0` or later |
 | Rust toolchain (optional) | `cargo` and `rustc` on `PATH` — required only for `codeintelligence.rust.diagnostics` |
 | Supported file extensions | `.rs` (language id `rust`) |
 
