@@ -1,0 +1,54 @@
+{
+  "id": "aio.code-intelligence.rust",
+  "name": "AIO Code Intelligence — Rust",
+  "version": "1.0.0",
+  "description": "Rust language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, Cargo project inspection, structured cargo-check diagnostics and focused Rust engineering guidance.",
+  "publisher": "aio-plugins",
+  "sdkVersion": "1.0.0",
+  "entryAssembly": "AioMcp.Plugins.CodeIntelligence.Rust.dll",
+  "entryType": "AioMcp.Plugins.CodeIntelligence.Rust.RustPlugin",
+  "dependencies": [
+    {
+      "id": "aio.code-intelligence",
+      "version": ">=1.1.0",
+      "optional": false
+    }
+  ],
+  "permissions": [
+    "FileSystemRead",
+    "ProcessExecution"
+  ],
+  "contributions": {
+    "categories": [
+      "software.rust-engineering"
+    ],
+    "capabilities": [
+      "codeintelligence.rust.project.inspect",
+      "codeintelligence.rust.diagnostics"
+    ],
+    "skills": [
+      "rust-engineering",
+      "rust-solid",
+      "rust-dry",
+      "rust-kiss",
+      "rust-yagni",
+      "rust-architecture",
+      "rust-project-structure",
+      "rust-api-design",
+      "rust-language-and-types",
+      "rust-collections-and-iterators",
+      "rust-errors-and-resources",
+      "rust-async",
+      "rust-concurrency",
+      "rust-dependency-management",
+      "rust-testing",
+      "rust-performance",
+      "rust-memory-management",
+      "rust-static-analysis",
+      "rust-code-quality",
+      "rust-security",
+      "rust-build-and-ci",
+      "rust-technical-debt"
+    ]
+  }
+}

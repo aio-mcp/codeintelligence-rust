@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AioMcp.Plugins.CodeIntelligence.Rust.csproj" />
+  <Project Path="tests\AioMcp.Plugins.CodeIntelligence.Rust.Tests\AioMcp.Plugins.CodeIntelligence.Rust.Tests.csproj" />
+</Solution>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+        <UseLocalCodeIntelligenceProjects Condition="'$(UseLocalCodeIntelligenceProjects)' == '' and Exists('..\..\..\codeintelligence\modules\AioPlugin\Source\AioMcp.Plugins.CodeIntelligence.csproj')">true</UseLocalCodeIntelligenceProjects>
+        <UseLocalCodeIntelligenceProjects Condition="'$(UseLocalCodeIntelligenceProjects)' == ''">false</UseLocalCodeIntelligenceProjects>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\AioMcp.Plugins.CodeIntelligence.Rust.csproj" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' != 'true'">
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence" Version="1.1.0" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' == 'true'">
+        <ProjectReference Include="..\..\..\codeintelligence\modules\AioPlugin\Source\AioMcp.Plugins.CodeIntelligence.csproj" />
+    </ItemGroup>
+
+</Project>

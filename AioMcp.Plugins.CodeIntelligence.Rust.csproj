@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>AioMcp.Plugins.CodeIntelligence.Rust</RootNamespace>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <PackageId>AioMcp.Plugins.CodeIntelligence.Rust</PackageId>
+        <Version>1.0.0</Version>
+        <Title>AIO Code Intelligence — Rust</Title>
+        <Description>Rust language module and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar, symbols, targeted context, precision edits, Cargo project inspection, structured cargo-check diagnostics and 22 Rust engineering skills.</Description>
+        <Authors>aio-mcp</Authors>
+        <Company>aio-mcp</Company>
+        <Product>AIO Code Intelligence</Product>
+        <PackageTags>aio;mcp;code-intelligence;rust;cargo;language;plugin;skills;diagnostics;testing;performance</PackageTags>
+        <RepositoryType>git</RepositoryType>
+        <RepositoryUrl>https://github.com/aio-mcp/codeintelligence-rust</RepositoryUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <UseLocalCodeIntelligenceSdk Condition="'$(UseLocalCodeIntelligenceSdk)' == ''">false</UseLocalCodeIntelligenceSdk>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="tests\**\*.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Skills\Content\*.md" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" Link="README.md" />
+        <None Include="aio.plugin.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/net10.0" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.1.0" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.6" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' == 'true'">
+        <ProjectReference Include="..\codeintelligence\modules\Sdk\Source\AioMcp.Plugins.CodeIntelligence.Sdk.csproj" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.6" />
+    </ItemGroup>
+
+</Project>
